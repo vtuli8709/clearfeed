@@ -1,0 +1,25 @@
+.cf-panel{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;margin:6px 0;border:1px solid #4c625b;border-radius:9px;background:#14251f;color:#d6eee2;font:12px/1.5 system-ui,sans-serif;position:relative;z-index:2}
+.cf-panel summary{cursor:pointer;overflow-wrap:anywhere}.cf-panel details{flex:1;min-width:0}.cf-panel p{margin:6px 0;white-space:pre-line}.cf-panel button{background:#d2f6de;color:#173024;border:0;border-radius:6px;padding:5px 9px;cursor:pointer;font:inherit}.cf-panel button:focus-visible{outline:3px solid #ffcc66}
+[data-cf-hidden="true"]>*:not(.cf-panel){display:none!important}
+
+video[data-cf-blocked]{visibility:hidden!important}
+
+.cf-panel.cf-youtube-disclosure {
+  background: #ede9fe;
+  color: #312e81;
+  border: 1px solid #8b72d1;
+  border-inline-start: 5px solid #8b72d1;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.cf-youtube-disclosure button {
+  background: #312e81;
+  color: #ffffff;
+}
+
+.cf-youtube-disclosure button:focus-visible {
+  outline-color: #312e81;
+  outline-offset: 2px;
+}
