@@ -50,7 +50,7 @@ Status reflects submission state. URLs will be filled in once each store approve
 | Edge | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/cnncfaahnakinlckobcfbnpoldpmdonp) | Live | https://microsoftedge.microsoft.com/addons/detail/cnncfaahnakinlckobcfbnpoldpmdonp |
 | Opera | [Opera Add-ons](https://addons.opera.com/) | Submitted — awaiting moderation (v0.1.9) | _TBD — will be added after approval_ |
 | Safari (macOS/iOS) | [App Store](https://appstoreconnect.apple.com/) | Not packaged yet | _TBD — requires Xcode signing_ |
-| Android | Google Play (via Kiwi/Firefox) | Not a native app | Use Firefox for Android + AMO, or Kiwi Browser + Chrome zip |
+
 
 When a listing goes live, replace the `_TBD_` entry with the public URL, e.g. `https://chromewebstore.google.com/detail/clearfeed/...`.
 
