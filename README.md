@@ -1,6 +1,7 @@
 # Clearfeed
 
 [![Firefox Add-on](https://img.shields.io/amo/v/clearfeed-ai-video-filter?label=Firefox%20Add-on)](https://addons.mozilla.org/en-US/firefox/addon/clearfeed-ai-video-filter/)
+[![Opera Add-on](https://img.shields.io/badge/Opera-Add--ons-ff1b2d)](https://addons.opera.com/)
 
 An experimental Chrome / Edge extension and Node.js analysis service for labeling YouTube video cards before you click. No build step or production npm dependencies.
 
