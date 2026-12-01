@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Clearfeed — AI video filter",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "description": "Label likely AI-generated YouTube videos and hide them with a click.",
   "permissions": ["storage"],
   "host_permissions": ["http://127.0.0.1:8787/*", "https://www.youtube.com/*"],
