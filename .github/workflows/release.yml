@@ -21,8 +21,11 @@ jobs:
       - run: npm run build
       - uses: softprops/action-gh-release@v2
         with:
+          name: Clearfeed ${{ github.ref_name }}
+          body: |
+            Prebuilt extensions for Chrome, Firefox, Edge and Opera.
+            See the README for install instructions.
           files: dist/*.zip
-          generate_release_notes: true
 
   safari:
     runs-on: macos-latest
