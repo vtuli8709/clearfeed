@@ -1,5 +1,6 @@
 import {hasWatchDisclosure} from './disclosure.js';
 import {defaults, endpointURL} from './policy.js';
+const chrome = globalThis.chrome || globalThis.browser;
 const disclosureCache = new Map();
 let watchQueue = Promise.resolve();
 

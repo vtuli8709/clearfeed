@@ -1,4 +1,5 @@
 import {defaults,endpointURL} from './policy.js';
+const chrome = globalThis.chrome || globalThis.browser;
 const values={...defaults,...await chrome.storage.local.get(Object.keys(defaults))};
 for (const key of ['enabled','hideAllAI','reveal']) {const el=document.getElementById(key);el.checked=values[key];el.onchange=()=>chrome.storage.local.set({[key]:el.checked});}
 document.getElementById('endpoint').value=values.endpoint;

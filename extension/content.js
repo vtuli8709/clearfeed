@@ -1,4 +1,5 @@
 (() => {
+  const chrome = globalThis.chrome || globalThis.browser;
   const selector = 'ytd-rich-item-renderer,ytd-video-renderer,ytd-compact-video-renderer,ytd-grid-video-renderer,ytd-reel-item-renderer,yt-lockup-view-model,ytm-shorts-lockup-view-model,yt-shorts-lockup-view-model';
   const defaults = {enabled:true,hideAllAI:false,reveal:false};
   let settings = {...defaults}, timer, busy = false;

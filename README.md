@@ -13,6 +13,45 @@ An experimental Chrome / Edge extension and Node.js analysis service for labelin
 
 This is an installable prototype, not a validated forensic detector. Model confidence is self-reported and uncalibrated. No benchmark supports a measured accuracy claim. It cannot reliably detect all AI use, infer invisible AI editing/writing, or guarantee correct runtime percentages. Automated-content judgments are especially subjective. YouTube DOM changes may require selector updates. Playback in the full-screen Shorts player, mobile YouTube and the current watch-page player are outside this version's filtering scope.
 
+## Download (prebuilt extensions)
+
+Prebuilt, ready-to-install zips are attached to every [GitHub Release](https://github.com/vtuli8709/clearfeed/releases):
+
+| File | Browser | Install |
+| --- | --- | --- |
+| `clearfeed-<version>-chrome.zip` | Chrome, Edge, Opera, Brave, Vivaldi, Kiwi (Android) | Unzip, then `chrome://extensions` → Developer mode → **Load unpacked** → select the folder |
+| `clearfeed-<version>-firefox.zip` | Firefox (desktop), Firefox for Android | Unzip, then `about:debugging` → **This Firefox** → **Load Temporary Add-on** → pick `manifest.json` (or submit/install from AMO) |
+| `clearfeed-<version>-edge.zip` | Microsoft Edge | Same as Chrome via `edge://extensions` |
+| `clearfeed-<version>-opera.zip` | Opera | Same as Chrome via `opera://extensions` |
+| `clearfeed-<version>-safari` (Xcode project) | Safari on macOS / iOS | See [Safari & iOS](#safari--ios) |
+
+You can also download the whole repository as a zip from GitHub and load the `extension/` folder directly (works for Chrome/Edge/Opera; Firefox needs the Firefox build for AMO).
+
+Maintainers: push a tag like `v0.1.9` to trigger the [Release workflow](.github/workflows/release.yml), which runs tests, builds all zips, and attaches them to the GitHub Release automatically.
+
+### Build from source
+
+```powershell
+npm install --ignore-scripts
+npm run build
+# artifacts land in dist/
+```
+
+## Official browser store listings
+
+Status reflects submission state. URLs will be filled in once each store approves the listing.
+
+| Browser | Store | Status | Listing URL |
+| --- | --- | --- | --- |
+| Chrome | [Chrome Web Store](https://chromewebstore.google.com/) | Pending review / not submitted | _TBD — will be added after approval_ |
+| Firefox | [Firefox Add-ons (AMO)](https://addons.mozilla.org/) | Pending review / not submitted | _TBD — will be added after approval_ |
+| Edge | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/) | Pending review / not submitted | _TBD — will be added after approval_ |
+| Opera | [Opera Add-ons](https://addons.opera.com/) | Pending review / not submitted | _TBD — will be added after approval_ |
+| Safari (macOS/iOS) | [App Store](https://appstoreconnect.apple.com/) | Not packaged yet | _TBD — requires Xcode signing_ |
+| Android | Google Play (via Kiwi/Firefox) | Not a native app | Use Firefox for Android + AMO, or Kiwi Browser + Chrome zip |
+
+When a listing goes live, replace the `_TBD_` entry with the public URL, e.g. `https://chromewebstore.google.com/detail/clearfeed/...`.
+
 ## Start locally on Windows
 
 Requires Node.js 24 or newer (tested here with Node 26). Run PowerShell in this folder.
@@ -39,6 +78,28 @@ For a stable service token, set `$env:CLEARFEED_TOKEN` to a random secret of at 
 The extension can use a deployed HTTPS service through the same popup. Chrome requests permission for the chosen service origin when you save it. The server binds to localhost by default. To host it, set `HOST=0.0.0.0`, configure `CLEARFEED_TOKEN`, `GEMINI_API_KEY`, and an HTTPS reverse proxy, and persist `server/data`. This package includes a Dockerfile. Its runtime user needs write access to the mounted data directory. No hosted service or cloud account has been provisioned by this project.
 
 The service currently has one shared token, a single in-process queue, and a global UTC daily call cap (default 100). Run ONE instance. Each public video analysis can cost money; the cap limits requests, not dollars or video duration. This is suitable for a personal pilot. Public distribution needs per-user authentication, per-user rate limits, a durable job queue and billing controls before deployment. Queued jobs are not persisted; interrupted jobs can be retried after restart and still count against the prior reserved budget. If a provider call fails, the service returns unknown and retries after a five-minute cooldown.
+
+## Safari & iOS
+
+Safari (macOS and iOS) only accepts extensions that are shipped inside a native app. This repository ships the web extension sources plus a CI job that converts them to an Xcode project:
+
+1. On a Mac, install Xcode and run:
+   ```bash
+   xcrun safari-web-extension-converter extension --project-location safari-xcode --app-name "Clearfeed" --bundle-identifier "com.vtuli.clearfeed" --swift
+   ```
+   or download the `clearfeed-safari-xcode` artifact produced by the [Release workflow](.github/workflows/release.yml).
+2. Open `safari-xcode/Clearfeed.xcodeproj` in Xcode.
+3. Select your development team, enable the App Groups / extension entitlements, and run on a simulator or device.
+4. For distribution, archive and submit to the App Store through App Store Connect.
+
+The extension code uses the standard `chrome.*` / `browser.*` APIs and is compatible with Safari 16.4+. Unsigned builds can only be run locally from Xcode; end users install from the App Store once approved.
+
+## Android
+
+Chrome on Android does not support extensions. Two supported routes:
+
+- **Firefox for Android** — install Firefox from the Play Store, then install Clearfeed from Firefox Add-ons (AMO) once published. The `clearfeed-<version>-firefox.zip` also loads as a temporary add-on via `about:debugging` on desktop Firefox for testing.
+- **Kiwi Browser** (Chromium-based, Play Store) — install Kiwi, then load `clearfeed-<version>-chrome.zip` via Kiwi's extension menu (Developer mode → Load unpacked).
 
 ## Privacy and data
 
