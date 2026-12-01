@@ -1,5 +1,7 @@
 # Clearfeed
 
+[![Firefox Add-on](https://img.shields.io/amo/v/clearfeed-ai-video-filter?label=Firefox%20Add-on)](https://addons.mozilla.org/en-US/firefox/addon/clearfeed-ai-video-filter/)
+
 An experimental Chrome / Edge extension and Node.js analysis service for labeling YouTube video cards before you click. No build step or production npm dependencies.
 
 ## What this version does
@@ -44,7 +46,7 @@ Status reflects submission state. URLs will be filled in once each store approve
 | Browser | Store | Status | Listing URL |
 | --- | --- | --- | --- |
 
-| Firefox | [Firefox Add-ons (AMO)](https://addons.mozilla.org/) | Submitted — awaiting review (v0.1.9) | _TBD — will be added after approval_ |
+| Firefox | [Firefox Add-ons (AMO)](https://addons.mozilla.org/en-US/firefox/addon/clearfeed-ai-video-filter/) | Submitted — awaiting review (v0.1.9) | https://addons.mozilla.org/en-US/firefox/addon/clearfeed-ai-video-filter/ |
 | Edge | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/) | Pending review / not submitted | _TBD — will be added after approval_ |
 | Opera | [Opera Add-ons](https://addons.opera.com/) | Pending review / not submitted | _TBD — will be added after approval_ |
 | Safari (macOS/iOS) | [App Store](https://appstoreconnect.apple.com/) | Not packaged yet | _TBD — requires Xcode signing_ |
