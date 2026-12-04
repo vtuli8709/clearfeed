@@ -46,7 +46,7 @@ Status reflects submission state. URLs will be filled in once each store approve
 
 | Browser | Store | Status | Listing URL |
 | --- | --- | --- | --- |
-| Firefox | [Firefox Add-ons (AMO)](https://addons.mozilla.org/en-US/firefox/addon/clearfeed-ai-video-filter/) | Submitted — awaiting review (v0.1.9) | https://addons.mozilla.org/en-US/firefox/addon/clearfeed-ai-video-filter/ |
+| Firefox | [Firefox Add-ons (AMO)](https://addons.mozilla.org/en-US/firefox/addon/clearfeed-ai-video-filter/) | Live ✅ (v0.1.9) | https://addons.mozilla.org/en-US/firefox/addon/clearfeed-ai-video-filter/ |
 | Edge | [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/cnncfaahnakinlckobcfbnpoldpmdonp) | Live | https://microsoftedge.microsoft.com/addons/detail/cnncfaahnakinlckobcfbnpoldpmdonp |
 | Opera | [Opera Add-ons](https://addons.opera.com/) | Submitted — awaiting moderation (v0.1.9) | _TBD — will be added after approval_ |
 | Safari (macOS/iOS) | [App Store](https://appstoreconnect.apple.com/) | Not packaged yet | _TBD — requires Xcode signing_ |
